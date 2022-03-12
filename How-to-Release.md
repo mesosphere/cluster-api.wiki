@@ -28,7 +28,7 @@ export TAG=$VERSION
 git checkout -b release/${VERSION} ${UPSTREAM_VERSION}
 
 # cherry-pcik d2iq changes
-git cherry-pick 44689a320 1cd9ab71e b47c5fa41 0ac178bcc
+git cherry-pick 44689a320 1cd9ab71e b47c5fa41
 
 # tag and push the new release
 git tag -s ${VERSION} -m ${UPSTREAM_VERSION}
