@@ -7,7 +7,10 @@ We should keep up to date with upstream. If there is a new upstream version, we 
 ## Prepare Environment
 
 ```
-# Use the most recent tag.
+# Fetch all tags from upstream
+git fetch upstream 'refs/tags/*:refs/tags/*'
+
+# Use the most recent tag
 export UPSTREAM_VERSION=v1.1.3
 export VERSION=${UPSTREAM_VERSION}-d2iq.0
 export RELEASE_TAG=${VERSION}
