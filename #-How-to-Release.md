@@ -1,0 +1,57 @@
+# How to Release
+
+We use the convention `${UPSTREAM_VERSION}-d2iq.${DOWNSTREAM_VERSION}`. For example, if latest tagged upstream version is `v1.1.3`, our first release with that version is `v1.1.3-d2iq.0`, our second release is `v1.1.3-d2iq.1`, and so on.
+
+We should keep up to date with upstream. If there is a new upstream version, we should pull in the changes.
+
+## Prepare Environment
+
+```
+# Use the most recent tag.
+export UPSTREAM_VERSION=v1.1.3
+export VERSION=${UPSTREAM_VERSION}-d2iq.0
+export RELEASE_TAG=${VERSION}
+
+# Override upstream container image defaults
+export REGISTRY=docker.io/mesosphere
+export PROD_REGISTRY=$REGISTRY
+export TAG=$VERSION
+```
+
+## Tag and push
+
+```
+# checkout the bracnh
+git checkout -b release/${VERSION} ${UPSTREAM_VERSION}
+
+# cherry-pcik d2iq changes
+git cherry-pick 44689a320 1cd9ab71e b47c5fa41 0ac178bcc
+
+# tag and push the new release
+git tag -s ${VERSION} -m ${UPSTREAM_VERSION}
+git push origin ${VERSION}
+git push origin release/${VERSION}
+```
+
+## Build and push the artifacts
+
+```
+# Build the release artifacts
+make release
+
+# create the Github release and push the artifacts
+export GITHUB_TOKEN=<>
+gh release create --repo mesosphere/cluster-api --title ${VERSION} --notes "${VERSION}" ${VERSION}
+gh release upload --repo mesosphere/cluster-api ${VERSION} out/*
+```
+
+## Build and push docker images
+
+```
+# NOTE Each arch requires its own registry. So far, we only have a registry for amd64.
+# Build images for every arch
+make ALL_ARCH=amd64 docker-build-all
+
+# Push images for every arch
+make ALL_ARCH=amd64 docker-push-all
+```
