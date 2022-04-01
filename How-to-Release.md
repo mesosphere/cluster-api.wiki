@@ -24,10 +24,10 @@ export TAG=$VERSION
 ## Tag and push
 
 ```
-# checkout the bracnh
+# checkout the branch
 git checkout -b release/${VERSION} ${UPSTREAM_VERSION}
 
-# cherry-pcik d2iq changes
+# cherry-pick d2iq changes
 git cherry-pick 44689a320 1cd9ab71e b47c5fa41
 
 # tag and push the new release
@@ -51,10 +51,10 @@ gh release upload --repo mesosphere/cluster-api ${VERSION} out/*
 ## Build and push docker images
 
 ```
-# NOTE Each arch requires its own registry. So far, we only have a registry for amd64.
+# NOTE Each arch requires its own registry. So far, we only have registries for amd64 and arm64.
 # Build images for every arch
-make ALL_ARCH=amd64 docker-build-all
+make ALL_ARCH="amd64 arm64" docker-build-all
 
 # Push images for every arch
-make ALL_ARCH=amd64 docker-push-all
+make ALL_ARCH="amd64 arm64" docker-push-all
 ```
