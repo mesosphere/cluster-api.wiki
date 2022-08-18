@@ -41,6 +41,7 @@ git push origin release/${VERSION}
 ```
 # Build the release artifacts
 make release
+cd test/infrastructure/docker && make release
 
 # create the Github release and push the artifacts
 export GITHUB_TOKEN=<>
@@ -54,7 +55,9 @@ gh release upload --repo mesosphere/cluster-api ${VERSION} out/*
 # NOTE Each arch requires its own registry. So far, we only have registries for amd64 and arm64.
 # Build images for every arch
 make ALL_ARCH="amd64 arm64" docker-build-all
+cd test/infrastructure/docker && ALL_ARCH="amd64 arm64" docker-build-all
 
 # Push images for every arch
 make ALL_ARCH="amd64 arm64" docker-push-all
+cd test/infrastructure/docker && make ALL_ARCH="amd64 arm64" docker-push-all
 ```
