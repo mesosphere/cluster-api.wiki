@@ -15,10 +15,13 @@ export UPSTREAM_VERSION=v1.1.3
 export VERSION=${UPSTREAM_VERSION}-d2iq.0
 export RELEASE_TAG=${VERSION}
 
-# Override upstream container image defaults
+# Override upstream CAPI controller manager container image defaults
 export REGISTRY=docker.io/mesosphere
 export PROD_REGISTRY=$REGISTRY
 export TAG=$VERSION
+
+# Override upstream CAPD controller manager container image defaults
+export STAGING_REGISTRY=$REGISTRY
 ```
 
 ## Tag and push
@@ -39,8 +42,10 @@ git push origin release/${VERSION}
 ## Build and push the artifacts
 
 ```
-# Build the release artifacts
+# Build the CAPI release artifacts
 make release
+
+# Build the CAPD release artifacts
 cd test/infrastructure/docker && make release
 
 # create the Github release and push the artifacts
@@ -53,11 +58,13 @@ gh release upload --repo mesosphere/cluster-api ${VERSION} out/*
 
 ```
 # NOTE Each arch requires its own registry. So far, we only have registries for amd64 and arm64.
-# Build images for every arch
+# Build the CAPI images for every arch
 make ALL_ARCH="amd64 arm64" docker-build-all
+# Build the CAPD images
 cd test/infrastructure/docker && ALL_ARCH="amd64 arm64" docker-build-all
 
-# Push images for every arch
+# Push the CAPI images for every arch
 make ALL_ARCH="amd64 arm64" docker-push-all
+# Build the CAPD images
 cd test/infrastructure/docker && make ALL_ARCH="amd64 arm64" docker-push-all
 ```
