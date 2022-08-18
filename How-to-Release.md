@@ -61,7 +61,7 @@ gh release upload --repo mesosphere/cluster-api ${VERSION} out/*
 # Build the CAPI images for every arch
 make ALL_ARCH="amd64 arm64" docker-build-all
 # Build the CAPD images
-cd test/infrastructure/docker && ALL_ARCH="amd64 arm64" docker-build-all
+cd test/infrastructure/docker && make ALL_ARCH="amd64 arm64" docker-build-all
 
 # Push the CAPI images for every arch
 make ALL_ARCH="amd64 arm64" docker-push-all
