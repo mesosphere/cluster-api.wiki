@@ -33,10 +33,16 @@ git checkout -b release/${VERSION} ${UPSTREAM_VERSION}
 # cherry-pick d2iq changes
 git cherry-pick 44689a320 1cd9ab71e b47c5fa41
 
-# tag and push the new release
-git tag -s ${VERSION} -m ${UPSTREAM_VERSION}
-git push origin ${VERSION}
+# push release branch
 git push origin release/${VERSION}
+
+# tag and push the new release
+git tag --sign ${VERSION} -m "${VERSION}"
+git push origin ${VERSION}
+
+# tag and push the new test release (for CAPD)
+git tag --sign test/${VERSION} -m "${VERSION}"
+git push origin test/${VERSION}
 ```
 
 ## Build and push the artifacts
