@@ -26,7 +26,10 @@ export STAGING_REGISTRY=$REGISTRY
 
 ## Tag and push
 
+
 ```
+# NOTE origin is assumed to be the remote that points to https://github.com/mesosphere/cluster-api
+
 # checkout the branch
 git checkout -b release/${VERSION} ${UPSTREAM_VERSION}
 
