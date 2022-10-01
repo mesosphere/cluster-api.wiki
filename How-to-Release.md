@@ -61,13 +61,9 @@ gh release upload --repo mesosphere/cluster-api ${VERSION} out/*
 
 ```
 # NOTE Each arch requires its own registry. So far, we only have registries for amd64 and arm64.
-# Build the CAPI images for every arch
-make ALL_ARCH="amd64 arm64" docker-build-all
-# Build the CAPD images
-cd test/infrastructure/docker && make ALL_ARCH="amd64 arm64" docker-build-all
+# Build the CAPI and CAPD images for every arch
+make ALL_ARCH="amd64 arm64" docker-build-all docker-capd-build-all
 
-# Push the CAPI images for every arch
-make ALL_ARCH="amd64 arm64" docker-push-all
-# Build the CAPD images
-cd test/infrastructure/docker && make ALL_ARCH="amd64 arm64" docker-push-all
+# Push the CAPI and CAPD images for every arch
+make ALL_ARCH="amd64 arm64" docker-push-all docker-capd-push-all
 ```
