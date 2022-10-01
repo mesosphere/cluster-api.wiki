@@ -48,11 +48,8 @@ git push origin test/${VERSION}
 ## Build and push the artifacts
 
 ```
-# Build the CAPI release artifacts
+# Build the CAPI and CAPD release artifacts
 make release
-
-# Build the CAPD release artifacts
-cd test/infrastructure/docker && make release
 
 # create the Github release and push the artifacts
 export GITHUB_TOKEN=<>
