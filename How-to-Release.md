@@ -12,7 +12,11 @@ git fetch upstream 'refs/tags/*:refs/tags/*'
 
 # Use the upstream tag,e.g. v1.2.2
 export UPSTREAM_VERSION=
-export VERSION=${UPSTREAM_VERSION}-d2iq.0
+
+# Start with 0, and increment for subsequent releases that use the same upstream patch version.
+export DOWNSTREAM_RELEASE_VERSION=
+
+export VERSION=${UPSTREAM_VERSION}-d2iq.${DOWNSTREAM_RELEASE_VERSION}
 export RELEASE_TAG=${VERSION}
 
 # Override upstream CAPI controller manager container image defaults
