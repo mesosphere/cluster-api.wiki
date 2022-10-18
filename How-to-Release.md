@@ -52,6 +52,17 @@ git tag --sign test/${VERSION} -m "${VERSION}"
 git push origin test/${VERSION}
 ```
 
+## Build and push docker images
+
+```
+# NOTE Each arch requires its own registry. So far, we only have registries for amd64 and arm64.
+# Build the CAPI and CAPD images for every arch
+make ALL_ARCH="amd64 arm64" docker-build-all docker-capd-build-all
+
+# Push the CAPI and CAPD images for every arch
+make ALL_ARCH="amd64 arm64" docker-push-all docker-capd-push-all
+```
+
 ## Build and push the artifacts
 
 ```
@@ -62,15 +73,4 @@ make release
 export GITHUB_TOKEN=<>
 gh release create --repo mesosphere/cluster-api --title ${VERSION} --notes "${VERSION}" ${VERSION}
 gh release upload --repo mesosphere/cluster-api ${VERSION} out/*
-```
-
-## Build and push docker images
-
-```
-# NOTE Each arch requires its own registry. So far, we only have registries for amd64 and arm64.
-# Build the CAPI and CAPD images for every arch
-make ALL_ARCH="amd64 arm64" docker-build-all docker-capd-build-all
-
-# Push the CAPI and CAPD images for every arch
-make ALL_ARCH="amd64 arm64" docker-push-all docker-capd-push-all
 ```
