@@ -35,7 +35,7 @@ export STAGING_REGISTRY=$REGISTRY
 # NOTE origin is assumed to be the remote that points to https://github.com/mesosphere/cluster-api
 
 # checkout the branch
-git checkout -b release/${VERSION} ${UPSTREAM_VERSION}
+git checkout -b d2iq/release-${UPSTREAM_VERSION#v} ${UPSTREAM_VERSION}
 
 # cherry-pick d2iq changes
 git cherry-pick 44689a320 1cd9ab71e b47c5fa41
