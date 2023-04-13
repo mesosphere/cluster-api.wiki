@@ -52,7 +52,7 @@ git tag --sign test/${VERSION} -m "${VERSION}"
 git push origin test/${VERSION}
 ```
 
-## Build and push container images
+## Build and push container images (for manual release only)
 
 ```
 # NOTE Each arch requires its own registry. So far, we only have registries for amd64 and arm64.
@@ -63,7 +63,7 @@ make ALL_ARCH="amd64 arm64" docker-build-all docker-capd-build-all
 make ALL_ARCH="amd64 arm64" docker-push-all docker-capd-push-all
 ```
 
-## Create the GitHub Release
+## Create the GitHub Release (for manual release only)
 
 ```
 # Build the CAPI and CAPD release artifacts
